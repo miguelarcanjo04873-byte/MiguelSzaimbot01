@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DNS AIMBOT — Miguelxiter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+    html,body { height: 100%; background: radial-gradient(closest-side, #14060b 0%, #000 60%); color: #eee; }
+
+    .app-wrap {
+      max-width: 900px;
+      margin: 36px auto;
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(20,6,11,0.9), rgba(22,8,14,0.95));
+      border: 3px solid #ff2ea6;
+      box-shadow: 0 10px 50px rgba(255,46,166,0.08), 0 0 40px rgba(255,46,166,0.12), inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .header {
+      text-align: center;
+      padding: 12px 10px;
+      font-size: 34px;
+      color: #ff4bb3;
+      text-shadow: 0 2px 12px rgba(255,75,179,0.25);
+      font-weight: 700;
+    }
+    .subheader {
+      text-align: center;
+      font-size: 12px;
+      color: #ffb7df;
+      margin-bottom: 10px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, rgba(62,19,32,0.6), rgba(44,12,30,0.55));
+      border-radius: 14px;
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      min-height: 420px;
+      border: 1px solid rgba(255,46,166,0.08);
+    }
+    .side-btn {
+      background: linear-gradient(180deg,#6f1b3a,#4d1030);
+      border-radius: 12px;
+      padding: 18px;
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid rgba(255,46,166,0.18);
+      font-weight:700;
+    }
+
+    .info-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 12px;
+      padding: 18px;
+      text-align:center;
+      color: #ffd6f0;
+      font-weight:700;
+      border: 1px solid rgba(255,46,166,0.07);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(16,10,14,0.6), rgba(24,12,20,0.6));
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255,46,166,0.06);
+      min-height: 420px;
+    }
+
+    .option {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,46,166,0.03);
+    }
+
+    .option label {
+      flex:1;
+      font-size:18px;
+      color:#ffdff3;
+      font-weight:600;
+    }
+
+    .chk {
+      width: 26px; height: 26px; border-radius:6px; border:2px solid #ff5aa8; display:flex; align-items:center; justify-content:center; cursor:pointer;
+      background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.05));
+      box-shadow: 0 2px 8px rgba(255,46,166,0.02);
+    }
+    .chk.active { background: linear-gradient(180deg,#ff2ea6,#ff6ebf); color: #fff; }
+
+    .slider-wrap { background: rgba(255,255,255,0.01); border-radius: 12px; padding: 10px; margin-bottom: 12px; border:1px solid rgba(255,46,166,0.025); }
+    .slider-label { font-weight:700; color:#ffb0db; margin-bottom:8px; text-align:center; }
+    input[type="range"] { width: 100%; height:8px; background: rgba(255,255,255,0.02); border-radius:8px; outline:none; }
+    input[type="range"]::-webkit-slider-thumb { width:20px; height:20px; border-radius:50%; background:#ff2ea6; border: 2px solid #fff; }
+
+    .select {
+      width:100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.05));
+      border: 2px solid rgba(255,46,166,0.12);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      margin-bottom:14px;
+    }
+
+    .activate {
+      display:block;
+      width:100%;
+      padding:14px;
+      border-radius: 12px;
+      text-align:center;
+      font-weight:800;
+      font-size:20px;
+      cursor:pointer;
+      background: linear-gradient(90deg,#ff3b6a,#ff8fcf);
+      color:#fff;
+      border: none;
+      margin-top: 8px;
+    }
+
+    .login-screen {
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.7);
+      z-index:999;
+    }
+    .login-card {
+      width: 360px;
+      border-radius: 14px;
+      padding: 22px;
+      background: linear-gradient(180deg,#160713,#2a0b18);
+      border: 2px solid #ff4bb3;
+      text-align:center;
+    }
+    .login-input {
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:2px solid rgba(255,255,255,0.05);
+      background: rgba(0,0,0,0.25);
+      color:#fff;
+      margin-bottom:12px;
+    }
+    .login-btn {
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      background: linear-gradient(90deg,#ff3b6a,#ff8fcf);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .modal {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #201018;
+      border: 1px solid rgba(255,46,166,0.12);
+      color: #ffdff3;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display:none;
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login" class="login-screen">
+    <div class="login-card">
+      <h2 style="color:#ffb7df;">DNS AIMBOT</h2>
+      <p style="color:#ffd6f0;">Insira a senha para entrar</p>
+      <input id="password" class="login-input" type="password" placeholder="Senha">
+      <button id="btnLogin" class="login-btn">Entrar</button>
+    </div>
+  </div>
+
+  <div class="app-wrap" id="appRoot" aria-hidden="true">
+    <div class="header">Miguelxiter</div>
+    <div class="subheader">DNS AIMBOT — Injetar Funções</div>
+
+    <div class="main-grid">
+
+      <aside class="sidebar">
+        <div class="side-btn" id="aimBtn">
+          <span style="font-size:20px;">🎯</span>
+          Mira
+        </div>
+
+        <div class="info-box" id="infoBtn">
+          i<br>info
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="option">
+          <div class="chk" data-key="assistente"></div>
+          <label>Assistente de mira</label>
+        </div>
+
+        <div class="option">
+          <div class="chk" data-key="altoFps"></div>
+          <label>Alto FPS</label>
+        </div>
+
+        <div class="option">
+          <div class="chk" data-key="aumentarPrecisao"></div>
+          <label>Aumentar precisão</label>
+        </div>
+
+        <div class="option">
+          <div class="chk" data-key="ignorarDerrubados"></div>
+          <label>Ignorar derrubados</label>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-label">FOV: <span id="fovVal">0</span></div>
+          <input id="fov" type="range" min="0" max="180" value="0" />
+        </div>
+
+        <select id="targetPart" class="select">
+          <option value="pescoço">Pescoco</option>
+          <option value="cabeca">Cabeça</option>
+          <option value="torax">Tórax</option>
+          <option value="corpo">Corpo</option>
+        </select>
+
+        <button class="activate" id="activateBtn">ATIVAR</button>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="modal" id="toast"></div>
+
+  <script>
+    const correctPassword = "MiguelSz";
+
+    const loginOverlay = document.getElementById('login');
+    const appRoot = document.getElementById('appRoot');
+    const btnLogin = document.getElementById('btnLogin');
+    const pwdInput = document.getElementById('password');
+
+    function showToast(msg, duration=3000){
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(()=>toast.style.display = 'none', duration);
+    }
+
+    btnLogin.addEventListener('click', tryLogin);
+    pwdInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+
+    function tryLogin(){
+      if(pwdInput.value === correctPassword){
+        loginOverlay.style.display = 'none';
+        appRoot.setAttribute('aria-hidden','false');
+        showToast('Bem-vindo, Miguel!');
+      } else {
+        showToast('Senha incorreta');
+      }
+    }
+
+    const checks = document.querySelectorAll('.chk');
+    const state = {
+      assistente:false, altoFps:false, aumentarPrecisao:false, ignorarDerrubados:false,
+      fov:0, targetPart:'pescoço'
+    };
+
+    checks.forEach(chk=>{
+      chk.addEventListener('click', ()=>{
+        let k = chk.dataset.key;
+        state[k] = !state[k];
+        chk.classList.toggle('active', state[k]);
+        showToast((state[k]?'Ativado: ':'Desativado: ') + k);
+      });
+    });
+
+    document.getElementById('fov').addEventListener('input', e=>{
+      state.fov = e.target.value;
+      document.getElementById('fovVal').textContent = state.fov;
+    });
+
+    document.getElementById('targetPart').addEventListener('change', e=>{
+      state.targetPart = e.target.value;
+      showToast('Alvo: ' + state.targetPart);
+    });
+
+    document.getElementById('activateBtn').addEventListener('click', ()=>{
+      showToast('Funções injetadas!');
+    });
+
+    document.getElementById('infoBtn').addEventListener('click', ()=>{
+      showToast('Interface de demonstração');
+    });
+
+    document.getElementById('aimBtn').addEventListener('click', ()=>{
+      const chk = document.querySelector('.chk[data-key="assistente"]');
+      chk.click();
+    });
+  </script>
+
+</body>
+</html>
